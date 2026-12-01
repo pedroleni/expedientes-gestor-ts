@@ -25,10 +25,13 @@ Además, `GET /salud` responde `{"estado": "ok"}` sin autenticación y
 `/.well-known/oauth-protected-resource/mcp` publica los metadatos del recurso protegido.
 
 La descripción completa (diferencias con Python, validación del token con `jose`, la paridad de los PDF y
-la prueba con el cliente de Python) está en el apartado 17 de la documentación de `expedientes-ia`,
-`docs/17-gestor-en-typescript.md`. El contrato del gestor de Python, que es la fuente de verdad, está en
-`docs/07-gestor-documental-y-mcp.md` del mismo repositorio. No hay remoto: `expedientes-ia` es la carpeta
-hermana de esta (`../expedientes-ia`), y por eso esas referencias van como texto y no como enlace.
+la prueba con el cliente de Python) está en el apartado 17 de la documentación de
+[`expedientes-ia`](https://github.com/pedroleni/expedientes-ia):
+[`docs/17-gestor-en-typescript.md`](https://github.com/pedroleni/expedientes-ia/blob/main/docs/17-gestor-en-typescript.md).
+El contrato del gestor de Python, que es la fuente de verdad, está en
+[`docs/07-gestor-documental-y-mcp.md`](https://github.com/pedroleni/expedientes-ia/blob/main/docs/07-gestor-documental-y-mcp.md)
+del mismo repositorio. Para la prueba con el cliente de Python y para regenerar la paridad, `expedientes-ia`
+tiene que estar clonado en la carpeta hermana de esta (`../expedientes-ia`).
 
 > [!IMPORTANT]
 > Si algo no cuadra con el cliente de Python, se corrige este servidor, nunca el cliente. Un cambio en el
