@@ -8,7 +8,13 @@ token de Entra ID de quien llama.
 Es una segunda implementación del gestor de Python que vive en `expedientes-ia`
 (`backend/src/expedientes/gestor/`), con el mismo contrato. Por eso puede sustituirlo sin cambiar una línea
 de la API, del agente ni de la web. Este repositorio es para quien trabaja en el gestor; quien quiere
-entender el sistema completo empieza por el README de `expedientes-ia`.
+entender el sistema completo empieza por el README de
+[`expedientes-ia`](https://github.com/pedroleni/expedientes-ia).
+
+> **Documentación completa, con diagramas:** [`docs/`](docs/README.md). Explica la arquitectura, el
+> funcionamiento paso a paso, el servidor MCP y sus permisos, la validación del token de Entra ID, la bandeja
+> y la extracción del PDF, los datos, la seguridad, el desarrollo en local, los tests y la CI, las
+> equivalencias con el gestor de Python y las decisiones, con sus ADR.
 
 ## El contrato
 
@@ -16,7 +22,7 @@ Los dos repositorios solo se tocan en cuatro puntos:
 
 | Punto de contacto | Qué es |
 | --- | --- |
-| Herramientas MCP en `/mcp` | `leer_documento`, `buscar_expedientes`, `describir_expedientes` y `archivar_documento`, con transporte Streamable HTTP sin sesión. Mismos nombres, argumentos, salidas (`structuredContent`) y errores (`permiso_denegado`, `documento_no_encontrado`, `ya_archivado_en_otro_expediente`) que el gestor de Python. |
+| Herramientas MCP en `/mcp` | `leer_documento`, `buscar_expedientes`, `describir_expedientes` y `archivar_documento`, con transporte Streamable HTTP sin sesión. Mismos nombres, argumentos, salidas (`structuredContent`) y errores (`permiso_denegado`, `documento_no_encontrado`, `ya_archivado_en_otro_expediente`) que el gestor de Python. Ante un fallo inesperado responde `error_interno`, donde Python devuelve su propio texto ([equivalencias](docs/11-equivalencias-con-python.md)). |
 | `POST /bandeja` | Multipart con el campo `archivo`. Token delegado con el ámbito `Documentos.Gestionar` (401 si no vale, 403 si falta el ámbito); responde 201 con `{"documento_id": "<uuid>"}`. |
 | Token de Entra ID | Token de acceso v2 firmado con RS256, audiencia `GESTOR_CLIENT_ID` y `tid` igual a `ENTRA_TENANT_ID`. El agente llega con un token de aplicación (rol `Documentos.Leer`, `azp` igual a `API_CLIENT_ID`); una persona, con un token OBO (ámbito `Documentos.Gestionar`). |
 | Esquema `gestor` de Postgres | Las tablas `gestor.expedientes` y `gestor.documentos` de [`sql/gestor.sql`](sql/gestor.sql). |
@@ -53,6 +59,7 @@ tiene que estar clonado en la carpeta hermana de esta (`../expedientes-ia`).
 | `sql/gestor.sql` | El esquema del gestor, idempotente. |
 | `pruebas/` | Apoyo de los tests: claves falsas, PDF mínimos, la base de test, los 12 PDF de demostración (`pruebas/pdf/`) y `paridad-pdf.json`. |
 | `scripts/puerta.sh` | La puerta de calidad local. |
+| `docs/` | La documentación completa: 13 apartados, los cinco ADR (`docs/adr/`) y las normas de código. |
 | `docs/clean-code.md` | Las normas de clean code que se aplican a este repositorio. |
 
 ## Cómo se arranca
