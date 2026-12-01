@@ -1,12 +1,13 @@
 {
-  "name": "gestor-ts",
+  "name": "expedientes-gestor-ts",
   "version": "0.1.0",
   "scripts": {
     "build": "tsc -p .",
     "typecheck": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.pruebas.json",
     "lint": "eslint .",
     "test": "vitest run",
-    "inicio": "node dist/servidor.js"
+    "inicio": "node dist/servidor.js",
+    "puerta": "bash scripts/puerta.sh"
   },
   "dependencies": {
     "@azure/identity": "^4.14.1",

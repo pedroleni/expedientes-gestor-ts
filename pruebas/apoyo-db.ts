@@ -58,8 +58,8 @@ export async function prepararBaseTest(): Promise<pg.Pool> {
   const pool = crearPool(URL_TEST);
   try {
     await conCerrojoDeArranque(URL_TEST, () => aplicarEsquema(pool));
-    // La auditoría no admite DELETE (trigger), así que se vacía con TRUNCATE.
-    await pool.query("TRUNCATE app.trabajos, app.hilos, gestor.documentos, gestor.expedientes, app.auditoria CASCADE");
+    // Solo las tablas del gestor: las de la aplicación (`app.*`) no son de este servicio.
+    await pool.query("TRUNCATE gestor.documentos, gestor.expedientes CASCADE");
     for (const [expediente, embedding] of [
       [EXP_NORDELIA, vector(0)],
       [EXP_CONCURSO, vector(1)],

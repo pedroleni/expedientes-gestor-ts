@@ -1,6 +1,7 @@
 /**
  * Arranque SOLO PARA PRUEBAS del gestor, sin Entra ni Ollama. Lo usa la prueba de interoperabilidad
- * con el cliente Python (`pruebas/interop_cliente_python.py`) y nunca se usa en producción: no se
+ * con el cliente Python, que vive en el repositorio expedientes-ia
+ * (`backend/pruebas_interop/interop_gestor_ts.py`), y nunca se usa en producción: no se
  * compila a `dist/` (está excluido en `tsconfig.json`), así que no llega a la imagen de Docker.
  *
  * - Los tokens se validan con un JWKS falso leído del fichero de `JWKS_PRUEBAS`, con las claves

@@ -8,7 +8,7 @@ export const CLAVE_CERROJO_ARRANQUE = 73_102_026;
 export const PLAZO_CERROJO_MS = 60_000;
 export const PAUSA_CERROJO_MS = 200;
 
-const ESQUEMA_POR_DEFECTO = fileURLToPath(new URL("../../backend/sql/001_esquema.sql", import.meta.url));
+const ESQUEMA_POR_DEFECTO = fileURLToPath(new URL("../sql/gestor.sql", import.meta.url));
 
 /** Registra el tipo `vector` de pgvector. Si la extensión aún no existe, se deja para después del esquema. */
 async function registrarVector(cliente: pg.ClientBase): Promise<void> {
@@ -93,7 +93,7 @@ async function tomarCerrojo(cliente: pg.Client): Promise<boolean> {
   return rows[0]?.conseguido === true;
 }
 
-/** Ejecuta el esquema (idempotente) de la ruta de `ESQUEMA_SQL`, o de `backend/sql/001_esquema.sql`. */
+/** Ejecuta el esquema (idempotente) de la ruta de `ESQUEMA_SQL`, o de `sql/gestor.sql`. */
 export async function aplicarEsquema(pool: pg.Pool): Promise<void> {
   const sql = await readFile(process.env.ESQUEMA_SQL ?? ESQUEMA_POR_DEFECTO, "utf-8");
   const cliente = await pool.connect();

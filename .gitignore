@@ -1,0 +1,13 @@
+# Dependencias y compilación
+node_modules/
+dist/
+coverage/
+
+# Entorno y secretos
+.env
+.env.local
+
+# Herramientas locales
+.superpowers/
+.DS_Store
+*.tsbuildinfo

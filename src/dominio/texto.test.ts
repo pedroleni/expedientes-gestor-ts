@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { extraerNifs, extraerNumerosProcedimiento } from "./extractores.js";
 import { extraerTexto } from "./texto.js";
 
-const CARPETA_PDF = join(import.meta.dirname, "../../../backend/datos/pdf");
+const CARPETA_PDF = join(import.meta.dirname, "../../pruebas/pdf");
 const PARIDAD = JSON.parse(readFileSync(join(import.meta.dirname, "../../pruebas/paridad-pdf.json"), "utf-8")) as Record<
   string,
   { numeros_procedimiento: string[]; nifs: string[]; texto: string }
